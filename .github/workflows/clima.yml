@@ -1,0 +1,33 @@
+name: Lectura de clima
+# Segunda lectura del informe diario de calor, UV y viento. No depende de ningun computador.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clima.yml', 'lectura_clima/**']
+  schedule:
+    - cron: '7,27,47 9-11 * * 1-5'    # 06:07 a 08:47 en Chile (una hora menos en invierno)
+    - cron: '7,27,47 16-17 * * 1-5'   # antes de las 14:00 en Chile
+    - cron: '17,47 22-23 * * 0-4'     # noche anterior a cada dia habil: respaldo de la lectura de la manana
+permissions:
+  contents: write
+concurrency: clima
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar la lectura anterior
+        run: |
+          mkdir -p /tmp/s && cd /tmp/s
+          for f in calor_datos.json rafagas_gfs.json; do curl -sSf -o $f https://raw.githubusercontent.com/${{ github.repository }}/clima/$f || rm -f $f; done
+          [ -f rafagas_gfs.json ] && cp rafagas_gfs.json $GITHUB_WORKSPACE/lectura_clima/ || true
+      - name: Leer fuentes
+        run: python3 lectura_clima/leer.py /tmp/s/calor_datos.json
+      - name: Publicar en la rama clima
+        run: |
+          cp lectura_clima/rafagas_gfs.json /tmp/s/ || true
+          cd /tmp/s && git init -q -b clima && git config user.name clima && git config user.email clima@obras.local
+          git add -A && git commit -qm "lectura $(date -u +%FT%H:%MZ)"
+          git push -q --force https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git clima
