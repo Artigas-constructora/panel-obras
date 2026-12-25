@@ -1,0 +1,151 @@
+{
+ "generado": "2026-12-25 18:15",
+ "senapred": {
+  "ok": true,
+  "alertas": [],
+  "leidas": 19,
+  "url": "https://senapred.cl/alertas/",
+  "leido": "2026-12-25 18:15"
+ },
+ "pronostico": {
+  "fuente": "MET Norway (referencial)",
+  "dias": [
+   {
+    "fecha": "2026-12-25",
+    "max": 18.3,
+    "uv": 10.2,
+    "uv_hora": 15,
+    "uv_despejado": 11.3,
+    "clima": "chubascos",
+    "lluvia": "13:00 y las 16:00",
+    "viento": null,
+    "viento_dir": "",
+    "rafaga": 32,
+    "rafaga_hora": 8,
+    "tarde": {
+     "clima": null,
+     "lluvia": "",
+     "max": null,
+     "uv": 10.2,
+     "uv_hora": 15,
+     "rafaga": 23,
+     "rafaga_hora": 17
+    }
+   },
+   {
+    "fecha": "2026-12-26",
+    "max": 19.4,
+    "uv": 8.3,
+    "uv_hora": 14,
+    "uv_despejado": 11.7,
+    "clima": "nublado",
+    "lluvia": "",
+    "viento": 16,
+    "viento_dir": "suroeste",
+    "rafaga": 22,
+    "rafaga_hora": 17,
+    "tarde": {
+     "clima": "nublado",
+     "lluvia": "",
+     "max": 19.3,
+     "uv": 8.3,
+     "uv_hora": 14,
+     "rafaga": 22,
+     "rafaga_hora": 17
+    }
+   },
+   {
+    "fecha": "2026-12-27",
+    "max": 24.0,
+    "uv": 12.0,
+    "uv_hora": 14,
+    "uv_despejado": 11.7,
+    "clima": "sol",
+    "lluvia": "",
+    "viento": 23,
+    "viento_dir": "suroeste",
+    "rafaga": 24,
+    "rafaga_hora": 19,
+    "tarde": {
+     "clima": "sol",
+     "lluvia": "",
+     "max": 24.0,
+     "uv": 12.0,
+     "uv_hora": 14,
+     "rafaga": 24,
+     "rafaga_hora": 19
+    }
+   },
+   {
+    "fecha": "2026-12-28",
+    "max": 21.5,
+    "uv": 12.1,
+    "uv_hora": 14,
+    "uv_despejado": null,
+    "clima": null,
+    "lluvia": "",
+    "viento": null,
+    "viento_dir": "",
+    "rafaga": null,
+    "rafaga_hora": null,
+    "tarde": {
+     "clima": null,
+     "lluvia": "",
+     "max": 21.5,
+     "uv": 12.1,
+     "uv_hora": 14,
+     "rafaga": null,
+     "rafaga_hora": null
+    }
+   },
+   {
+    "fecha": "2026-12-29",
+    "max": 18.3,
+    "uv": 11.9,
+    "uv_hora": 14,
+    "uv_despejado": null,
+    "clima": null,
+    "lluvia": "",
+    "viento": null,
+    "viento_dir": "",
+    "rafaga": null,
+    "rafaga_hora": null,
+    "tarde": {
+     "clima": null,
+     "lluvia": "",
+     "max": 18.3,
+     "uv": 11.9,
+     "uv_hora": 14,
+     "rafaga": null,
+     "rafaga_hora": null
+    }
+   }
+  ]
+ },
+ "dmc": {
+  "ok": true,
+  "medido": {
+   "2026-12-23": {
+    "uv": 10.9,
+    "hora": "11:55",
+    "viento": 35,
+    "viento_hora": "18:14",
+    "viento_dir": "norte"
+   },
+   "2026-12-24": {
+    "uv": 13.1,
+    "hora": "13:00",
+    "viento": 46,
+    "viento_hora": "16:36",
+    "viento_dir": "noroeste"
+   },
+   "2026-12-25": {
+    "uv": 13.9,
+    "hora": "13:45",
+    "viento": 38,
+    "viento_hora": "16:26",
+    "viento_dir": "oeste"
+   }
+  }
+ }
+}
