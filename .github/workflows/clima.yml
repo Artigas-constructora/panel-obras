@@ -1,0 +1,59 @@
+name: Lectura de clima
+# Segunda lectura del informe diario de calor, UV y viento. No depende de ningun computador ni usa claves guardadas.
+# El reloj de GitHub (schedule) se atrasa horas. Por eso el flujo se vuelve a activar solo cada 30 minutos: el entorno "espera"
+# tiene un temporizador de 30 minutos (no ocupa servidores) y luego pide la siguiente vuelta. "concurrency" asegura una sola cadena.
+# Para detenerlo: Actions > Lectura de clima > Disable workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clima.yml', 'lectura_clima/**']
+  schedule:                              # solo reinicia la cadena si alguna vez se corta
+    - cron: '13 1,4,7,10,13,16,19,22 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency: clima
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ver si toca leer
+        id: hora
+        run: |
+          export TZ=America/Santiago; d=$(date +%u); h=$((10#$(date +%H%M))); leer=no
+          if [ $d -le 5 ] && { [ $h -ge 555 ] && [ $h -le 850 ] || [ $h -ge 1200 ] && [ $h -le 1455 ]; }; then leer=si; fi
+          if [ $d -ne 5 ] && [ $d -ne 6 ] && [ $h -ge 1820 ] && [ $h -le 1955 ]; then leer=si; fi
+          if [ "${{ github.event_name }}" = push ]; then leer=si; fi
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ github.actor }}" != "github-actions[bot]" ]; then leer=si; fi
+          echo "dia $d hora $h leer $leer"; echo "leer=$leer" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.leer == 'si'
+      - name: Recuperar la lectura anterior
+        if: steps.hora.outputs.leer == 'si'
+        run: |
+          mkdir -p /tmp/s && cd /tmp/s
+          for f in calor_datos.json rafagas_gfs.json; do curl -sSf -o $f https://raw.githubusercontent.com/${{ github.repository }}/clima/$f || rm -f $f; done
+          [ -f rafagas_gfs.json ] && cp rafagas_gfs.json $GITHUB_WORKSPACE/lectura_clima/ || true
+      - name: Leer fuentes
+        if: steps.hora.outputs.leer == 'si'
+        run: python3 lectura_clima/leer.py /tmp/s/calor_datos.json
+      - name: Publicar en la rama clima
+        if: steps.hora.outputs.leer == 'si'
+        run: |
+          cp lectura_clima/rafagas_gfs.json /tmp/s/ || true
+          cd /tmp/s && git init -q -b clima && git config user.name clima && git config user.email clima@obras.local
+          git add -A && git commit -qm "lectura $(date -u +%FT%H:%MZ)"
+          git push -q --force https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git clima
+  siguiente:
+    needs: leer
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: espera
+    steps:
+      - name: Pedir la siguiente vuelta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for i in 1 2 3 4 5; do gh workflow run clima.yml --repo ${{ github.repository }} --ref main && exit 0; sleep 20; done; exit 1
