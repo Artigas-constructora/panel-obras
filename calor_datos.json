@@ -1,0 +1,182 @@
+{
+ "generado": "2027-01-01 14:50",
+ "senapred": {
+  "ok": true,
+  "alertas": [],
+  "leidas": 26,
+  "url": "https://senapred.cl/alertas/",
+  "leido": "2027-01-01 14:50"
+ },
+ "pronostico": {
+  "fuente": "Dirección Meteorológica de Chile",
+  "dias": [
+   {
+    "fecha": "2027-01-01",
+    "fuente": "DMC",
+    "max": 30.4,
+    "viento": 16,
+    "rafaga": 26,
+    "rafaga_hora": 18,
+    "viento_dir": "oeste",
+    "clima": "sol",
+    "lluvia": "",
+    "tarde": {
+     "max": 30.4,
+     "viento": 16,
+     "rafaga": 26,
+     "rafaga_hora": 18,
+     "viento_dir": "oeste",
+     "clima": "sol",
+     "lluvia": ""
+    }
+   },
+   {
+    "fecha": "2027-01-02",
+    "fuente": "DMC",
+    "max": 24.0,
+    "viento": 18,
+    "rafaga": 29,
+    "rafaga_hora": 18,
+    "viento_dir": "oeste",
+    "clima": "nublado",
+    "lluvia": "",
+    "tarde": {
+     "max": 24.0,
+     "viento": 18,
+     "rafaga": 29,
+     "rafaga_hora": 18,
+     "viento_dir": "oeste",
+     "clima": "nublado",
+     "lluvia": ""
+    }
+   },
+   {
+    "fecha": "2027-01-03",
+    "fuente": "DMC",
+    "max": 25.4,
+    "viento": 17,
+    "rafaga": 27,
+    "rafaga_hora": 18,
+    "viento_dir": "oeste",
+    "clima": "nublado",
+    "lluvia": "",
+    "tarde": {
+     "max": 25.4,
+     "viento": 17,
+     "rafaga": 27,
+     "rafaga_hora": 18,
+     "viento_dir": "oeste",
+     "clima": "nublado",
+     "lluvia": ""
+    }
+   },
+   {
+    "fecha": "2027-01-04",
+    "fuente": "DMC",
+    "max": 25.5,
+    "viento": 20,
+    "rafaga": 32,
+    "rafaga_hora": 18,
+    "viento_dir": "oeste",
+    "clima": "nublado",
+    "lluvia": "",
+    "tarde": {
+     "max": 25.5,
+     "viento": 20,
+     "rafaga": 32,
+     "rafaga_hora": 18,
+     "viento_dir": "oeste",
+     "clima": "parcial",
+     "lluvia": ""
+    }
+   },
+   {
+    "fecha": "2027-01-05",
+    "fuente": "DMC",
+    "max": 24.1,
+    "viento": 19,
+    "rafaga": 31,
+    "rafaga_hora": 18,
+    "viento_dir": "oeste",
+    "clima": "nublado",
+    "lluvia": "08:00 y las 09:00",
+    "tarde": {
+     "max": 24.1,
+     "viento": 19,
+     "rafaga": 31,
+     "rafaga_hora": 18,
+     "viento_dir": "oeste",
+     "clima": "parcial",
+     "lluvia": ""
+    }
+   }
+  ]
+ },
+ "dmc": {
+  "ok": true,
+  "medido": {
+   "2026-12-26": {
+    "uv": 14.0,
+    "hora": "15:00",
+    "viento": 22,
+    "viento_hora": "17:41",
+    "viento_dir": "suroeste"
+   },
+   "2026-12-27": {
+    "uv": 12.2,
+    "hora": "13:50",
+    "viento": 38,
+    "viento_hora": "17:43",
+    "viento_dir": "oeste"
+   },
+   "2026-12-28": {
+    "viento": 35,
+    "viento_hora": "19:09",
+    "viento_dir": "oeste",
+    "uv": 12.9,
+    "hora": "13:15",
+    "raf_dmc": 33
+   },
+   "2026-12-25": {
+    "uv": 13.9,
+    "hora": "13:45"
+   },
+   "2026-12-24": {
+    "uv": 13.1,
+    "hora": "13:00"
+   },
+   "2026-12-29": {
+    "viento": 38,
+    "viento_hora": "16:38",
+    "viento_dir": "oeste",
+    "raf_dmc": 34,
+    "uv": 14.5,
+    "hora": "14:35"
+   },
+   "2026-12-30": {
+    "viento": 35,
+    "viento_hora": "15:36",
+    "viento_dir": "suroeste",
+    "raf_dmc": 46,
+    "uv": 12.4,
+    "hora": "13:50"
+   },
+   "2026-12-31": {
+    "viento": 29,
+    "viento_hora": "14:06",
+    "viento_dir": "suroeste",
+    "raf_dmc": 31,
+    "uv": 12.2,
+    "hora": "13:50"
+   },
+   "2027-01-01": {
+    "viento": 20,
+    "viento_hora": "12:49",
+    "viento_dir": "suroeste",
+    "raf_dmc": 26,
+    "uv": 12.0,
+    "hora": "13:50"
+   }
+  }
+ }
+}
